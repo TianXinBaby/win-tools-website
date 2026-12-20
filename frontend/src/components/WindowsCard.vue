@@ -1,9 +1,30 @@
 <script setup>
-defineProps({ item: { type: Object, required: true } })
+defineProps({
+  item: { type: Object, required: true },
+  compact: { type: Boolean, default: false },
+})
 </script>
 <template>
-  <article class="card resource-card">
-    <span class="resource-symbol" aria-hidden="true">⊞</span>
+  <article v-if="compact" class="card compact-tool-card compact-windows-card">
+    <RouterLink
+      class="card-link tool-card-link"
+      :to="{ name: 'windows-detail', params: { id: item.id } }"
+      :aria-label="item.name"
+    >
+      <span class="resource-symbol" aria-hidden="true">⊞</span>
+      <div class="tool-card-copy">
+        <h3 :title="item.name">{{ item.name }}</h3>
+        <p :title="item.description">{{ item.description || '暂无简介。' }}</p>
+      </div>
+    </RouterLink>
+  </article>
+  <article v-else class="card resource-card">
+    <RouterLink
+      class="resource-symbol-link"
+      :to="{ name: 'windows-detail', params: { id: item.id } }"
+      :aria-label="`查看详情：${item.name}`"
+      ><span class="resource-symbol" aria-hidden="true">⊞</span></RouterLink
+    >
     <h3>{{ item.name }}</h3>
     <div class="tags">
       <ElTag effect="plain">{{ item.version }}</ElTag

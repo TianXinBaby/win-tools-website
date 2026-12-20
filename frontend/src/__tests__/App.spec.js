@@ -163,19 +163,18 @@ describe('页面及路由', () => {
     expect(getArticles).toHaveBeenCalledOnce()
   })
 
-  it('列表展示约定字段和详情链接，文章列表不泄露正文', async () => {
+  it('Windows、工具列表使用紧凑卡片链接详情，文章列表不泄露正文', async () => {
     const router = await open('/windows')
     await flushPromises()
-    for (const value of [
-      windows.name,
-      windows.version,
-      windows.edition,
-      windows.architecture,
-      windows.releaseDate,
-      windows.description,
-    ])
-      expect(wrapper.text()).toContain(value)
-    expect(wrapper.get('.card-link').attributes('href')).toBe('/windows/1')
+    const windowsCard = wrapper.get('.compact-windows-card')
+    expect(windowsCard.classes()).toContain('compact-tool-card')
+    for (const value of [windows.name, windows.description])
+      expect(windowsCard.text()).toContain(value)
+    expect(windowsCard.get('.resource-symbol').text()).toBe('⊞')
+    expect(windowsCard.find('.tags').exists()).toBe(false)
+    expect(windowsCard.find('.card-facts').exists()).toBe(false)
+    expect(windowsCard.get('a.card-link.tool-card-link').attributes('href')).toBe('/windows/1')
+    expect(wrapper.findAll('.compact-windows-card')).toHaveLength(1)
     await router.push('/tools')
     await flushPromises()
     for (const value of [tool.name, tool.icon, tool.description])

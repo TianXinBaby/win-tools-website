@@ -329,6 +329,17 @@ p {
   align-self: center;
   overflow: hidden;
 }
+.compact-windows-card .resource-symbol {
+  white-space: nowrap;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  align-self: center;
+  overflow: hidden;
+}
 .tool-card-copy {
   min-width: 0;
 }
@@ -445,11 +456,23 @@ p {
   height: 40px;
   min-width: 40px;
   min-height: 40px;
-  font-size: 28px;
+  font-size: 1rem;
   color: var(--accent);
   background: #edf3ff;
   border-radius: 10px;
   margin-bottom: 20px;
+}
+.resource-symbol-link {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-bottom: 20px;
+  text-decoration: none;
+}
+.resource-symbol-link .resource-symbol {
+  margin-bottom: 0;
+}
+.resource-symbol-link:hover {
+  text-decoration: none;
 }
 .tool-symbol {
   font-size: 1rem;
