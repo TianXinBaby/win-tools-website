@@ -441,8 +441,10 @@ p {
   justify-content: center;
   align-self: flex-start;
   padding: 8px;
-  min-width: 44px;
-  min-height: 44px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
   font-size: 28px;
   color: var(--accent);
   background: #edf3ff;
